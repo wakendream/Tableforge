@@ -17,7 +17,8 @@ class MapBoard extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFFF4EFE2),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+            border:
+                Border.all(color: Theme.of(context).colorScheme.outlineVariant),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -89,7 +90,8 @@ class _MapLink extends StatelessWidget {
     return CustomPaint(
       size: size,
       painter: _MapLinkPainter(
-        from: Offset(from.position.x * size.width, from.position.y * size.height),
+        from:
+            Offset(from.position.x * size.width, from.position.y * size.height),
         to: Offset(to.position.x * size.width, to.position.y * size.height),
         color: Theme.of(context).colorScheme.tertiary,
       ),
@@ -98,7 +100,8 @@ class _MapLink extends StatelessWidget {
 }
 
 class _MapLinkPainter extends CustomPainter {
-  const _MapLinkPainter({required this.from, required this.to, required this.color});
+  const _MapLinkPainter(
+      {required this.from, required this.to, required this.color});
 
   final Offset from;
   final Offset to;
@@ -107,7 +110,7 @@ class _MapLinkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = color.withOpacity(0.7)
+      ..color = color.withValues(alpha: 0.7)
       ..strokeWidth = 3
       ..style = PaintingStyle.stroke;
     canvas.drawLine(from, to, paint);
@@ -115,6 +118,8 @@ class _MapLinkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MapLinkPainter oldDelegate) {
-    return oldDelegate.from != from || oldDelegate.to != to || oldDelegate.color != color;
+    return oldDelegate.from != from ||
+        oldDelegate.to != to ||
+        oldDelegate.color != color;
   }
 }

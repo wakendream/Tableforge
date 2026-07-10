@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('builds an allowed industry into an empty city slot', () {
-    final engine = GameEngine();
+    const engine = GameEngine();
     final initial = NewGame.create(seed: 42);
 
     final result = engine.apply(
@@ -30,7 +30,7 @@ void main() {
   });
 
   test('rejects building an industry that the slot does not allow', () {
-    final engine = GameEngine();
+    const engine = GameEngine();
     final initial = NewGame.create(seed: 42);
 
     final result = engine.apply(
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('rejects building into an occupied slot', () {
-    final engine = GameEngine();
+    const engine = GameEngine();
     final initial = NewGame.create(seed: 42);
 
     final first = engine.apply(

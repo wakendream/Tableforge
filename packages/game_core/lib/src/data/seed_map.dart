@@ -11,7 +11,10 @@ class SeedMap {
         slots: [
           IndustrySlot(
             id: 'birmingham-slot-1',
-            allowedIndustries: [IndustryType.manufacturer, IndustryType.ironWorks],
+            allowedIndustries: [
+              IndustryType.manufacturer,
+              IndustryType.ironWorks
+            ],
           ),
           IndustrySlot(
             id: 'birmingham-slot-2',
@@ -37,7 +40,10 @@ class SeedMap {
         slots: [
           IndustrySlot(
             id: 'coventry-slot-1',
-            allowedIndustries: [IndustryType.manufacturer, IndustryType.pottery],
+            allowedIndustries: [
+              IndustryType.manufacturer,
+              IndustryType.pottery
+            ],
           ),
         ],
       ),

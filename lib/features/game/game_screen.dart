@@ -68,7 +68,8 @@ class _GameScreenState extends State<GameScreen> {
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 border: Border(
-                  top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+                  top: BorderSide(
+                      color: Theme.of(context).colorScheme.outlineVariant),
                 ),
               ),
               child: Column(
@@ -80,10 +81,10 @@ class _GameScreenState extends State<GameScreen> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 8),
-                  Wrap(
+                  const Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: const [
+                    children: [
                       FilledButton(onPressed: null, child: Text('Build')),
                       OutlinedButton(onPressed: null, child: Text('Sell')),
                       OutlinedButton(onPressed: null, child: Text('Loan')),
