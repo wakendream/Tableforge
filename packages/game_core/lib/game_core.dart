@@ -6,3 +6,4 @@ export 'src/domain/map.dart';
 export 'src/domain/player.dart';
 export 'src/engine/game_engine.dart';
 export 'src/engine/new_game.dart';
+export 'src/state/zone.dart';
