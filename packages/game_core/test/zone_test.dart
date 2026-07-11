@@ -57,12 +57,14 @@ void main() {
     test('replaceEntity swaps a matching entity by id', () {
       const zone = Zone(
         id: 'map',
-        entities: [ZoneEntity(id: 'city-1', attributes: {'money': 1})],
+        entities: [
+          ZoneEntity(id: 'city-1', attributes: {'money': 1})
+        ],
         attributes: {},
       );
 
-      final updated =
-          zone.replaceEntity(const ZoneEntity(id: 'city-1', attributes: {'money': 2}));
+      final updated = zone.replaceEntity(
+          const ZoneEntity(id: 'city-1', attributes: {'money': 2}));
 
       expect(updated.entityById('city-1')?.attributes['money'], 2);
     });
