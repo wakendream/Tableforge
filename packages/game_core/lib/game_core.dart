@@ -8,3 +8,4 @@ export 'src/rule/rule.dart';
 export 'src/rule/event_reducer.dart';
 export 'src/turn/turn_structure.dart';
 export 'src/turn/end_condition.dart';
+export 'src/engine/game_engine.dart';
