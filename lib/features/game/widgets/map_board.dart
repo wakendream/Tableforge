@@ -1,10 +1,11 @@
+import 'package:brass_birmingham/brass_birmingham.dart';
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
 class MapBoard extends StatelessWidget {
-  const MapBoard({required this.board, super.key});
+  const MapBoard({required this.mapZone, super.key});
 
-  final BoardState board;
+  final Zone mapZone;
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +25,13 @@ class MapBoard extends StatelessWidget {
             builder: (context, constraints) {
               return Stack(
                 children: [
-                  for (final link in board.links)
+                  for (final link in BoardQueries.links(mapZone))
                     _MapLink(
-                      from: board.cityById(link.fromCityId),
-                      to: board.cityById(link.toCityId),
+                      from: mapZone.entityById(link.fromCityId)!,
+                      to: mapZone.entityById(link.toCityId)!,
                       size: constraints.biggest,
                     ),
-                  for (final city in board.cities)
+                  for (final city in mapZone.entities)
                     _CityMarker(city: city, size: constraints.biggest),
                 ],
               );
@@ -45,14 +46,15 @@ class MapBoard extends StatelessWidget {
 class _CityMarker extends StatelessWidget {
   const _CityMarker({required this.city, required this.size});
 
-  final City city;
+  final ZoneEntity city;
   final Size size;
 
   @override
   Widget build(BuildContext context) {
+    final position = BoardQueries.cityPosition(city);
     return Positioned(
-      left: city.position.x * size.width - 48,
-      top: city.position.y * size.height - 20,
+      left: position.x * size.width - 48,
+      top: position.y * size.height - 20,
       width: 96,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -68,7 +70,7 @@ class _CityMarker extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            city.name,
+            BoardQueries.cityName(city),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelMedium,
           ),
@@ -81,18 +83,19 @@ class _CityMarker extends StatelessWidget {
 class _MapLink extends StatelessWidget {
   const _MapLink({required this.from, required this.to, required this.size});
 
-  final City from;
-  final City to;
+  final ZoneEntity from;
+  final ZoneEntity to;
   final Size size;
 
   @override
   Widget build(BuildContext context) {
+    final fromPosition = BoardQueries.cityPosition(from);
+    final toPosition = BoardQueries.cityPosition(to);
     return CustomPaint(
       size: size,
       painter: _MapLinkPainter(
-        from:
-            Offset(from.position.x * size.width, from.position.y * size.height),
-        to: Offset(to.position.x * size.width, to.position.y * size.height),
+        from: Offset(fromPosition.x * size.width, fromPosition.y * size.height),
+        to: Offset(toPosition.x * size.width, toPosition.y * size.height),
         color: Theme.of(context).colorScheme.tertiary,
       ),
     );
@@ -100,8 +103,11 @@ class _MapLink extends StatelessWidget {
 }
 
 class _MapLinkPainter extends CustomPainter {
-  const _MapLinkPainter(
-      {required this.from, required this.to, required this.color});
+  const _MapLinkPainter({
+    required this.from,
+    required this.to,
+    required this.color,
+  });
 
   final Offset from;
   final Offset to;

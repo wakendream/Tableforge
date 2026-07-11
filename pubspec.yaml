@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  brass_birmingham:
+    path: packages/brass_birmingham
   game_core:
     path: packages/game_core
 
