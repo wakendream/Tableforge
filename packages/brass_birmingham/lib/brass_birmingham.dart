@@ -5,3 +5,5 @@ export 'src/commands/build_industry_command.dart';
 export 'src/events/industry_built_event.dart';
 export 'src/rules/build_industry_rule.dart';
 export 'src/reducers/industry_built_reducer.dart';
+export 'src/turn/birmingham_turn_structure.dart';
+export 'src/setup/birmingham_game.dart';
