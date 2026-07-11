@@ -24,7 +24,7 @@ class BoardData {
   const BoardData._();
 
   static Zone seedMapZone() {
-    return Zone(
+    return const Zone(
       id: 'map',
       attributes: {
         'links': [
