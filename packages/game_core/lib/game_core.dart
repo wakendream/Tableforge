@@ -5,3 +5,6 @@ export 'src/event/game_event.dart';
 export 'src/command/game_command.dart';
 export 'src/command/command_result.dart';
 export 'src/rule/rule.dart';
+export 'src/rule/event_reducer.dart';
+export 'src/turn/turn_structure.dart';
+export 'src/turn/end_condition.dart';
