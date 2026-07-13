@@ -1,61 +1,83 @@
-import '../domain/commands.dart';
-import '../domain/enums.dart';
-import '../domain/events.dart';
-import '../domain/game_state.dart';
+import '../command/command_result.dart';
+import '../command/game_command.dart';
+import '../event/game_event.dart';
+import '../rule/event_reducer.dart';
+import '../rule/rule.dart';
+import '../state/game_state.dart';
+import '../turn/end_condition.dart';
+import '../turn/turn_structure.dart';
 
+/// The generic engine loop shared by every game built on `game_core`.
+/// It knows nothing about any specific game's rules — it only routes
+/// commands to the [Rule] registered for their `type`, applies the
+/// resulting events through [EventReducer]s, and checks turn/end state.
 class GameEngine {
-  const GameEngine();
+  GameEngine({
+    required List<Rule> rules,
+    required List<EventReducer> reducers,
+    required this.turnStructure,
+    required List<EndCondition> endConditions,
+  })  : _rulesByType = {for (final rule in rules) rule.commandType: rule},
+        _reducers = reducers,
+        _endConditions = endConditions;
+
+  final Map<String, Rule> _rulesByType;
+  final List<EventReducer> _reducers;
+  final List<EndCondition> _endConditions;
+  final TurnStructure turnStructure;
 
   CommandResult apply(GameState state, GameCommand command) {
-    return switch (command) {
-      BuildIndustryCommand() => _buildIndustry(state, command),
-    };
-  }
-
-  CommandResult _buildIndustry(GameState state, BuildIndustryCommand command) {
-    final city = state.board.cityById(command.cityId);
-    final slot = city.slots.firstWhere((slot) => slot.id == command.slotId);
-
-    if (!slot.isEmpty) {
-      return _reject(state, 'Slot ${command.slotId} is already occupied.');
+    final rule = _rulesByType[command.type];
+    if (rule == null) {
+      return _reject(state, 'Unknown command type: ${command.type}');
     }
 
-    if (!slot.allowedIndustries.contains(command.industryType)) {
-      return _reject(
-        state,
-        'Slot ${command.slotId} does not allow ${command.industryType.name}.',
-      );
+    final legality = rule.validate(state, command);
+    if (!legality.isLegal) {
+      return _reject(state, legality.reason!);
     }
 
-    final updatedSlot = slot.copyWith(
-      occupyingPlayerId: command.playerId,
-      industryType: command.industryType,
-    );
-    final updatedCity = city.copyWith(
-      slots: [
-        for (final candidate in city.slots)
-          if (candidate.id == updatedSlot.id) updatedSlot else candidate,
-      ],
-    );
-    final updatedBoard = state.board.replaceCity(updatedCity);
-    final event = IndustryBuiltEvent(
-      sequence: state.nextEventSequence,
-      playerId: command.playerId,
-      cityId: command.cityId,
-      slotId: command.slotId,
-      industryType: command.industryType,
-    );
-    final updatedState = state.copyWith(
-      board: updatedBoard,
-      events: [...state.events, event],
-      nextEventSequence: state.nextEventSequence + 1,
-    );
+    final events = rule.resolve(state, command);
+    var nextState = state;
+    for (final event in events) {
+      nextState = _applyEvent(nextState, event);
+    }
+
+    nextState = _checkEndConditions(nextState);
 
     return CommandResult(
       status: CommandResultStatus.applied,
-      state: updatedState,
-      events: [event],
+      state: nextState,
+      events: events,
     );
+  }
+
+  GameState _applyEvent(GameState state, GameEvent event) {
+    EventReducer? matchingReducer;
+    for (final reducer in _reducers) {
+      if (reducer.canApply(event)) {
+        matchingReducer = reducer;
+        break;
+      }
+    }
+    if (matchingReducer == null) {
+      throw StateError('No reducer registered for event type "${event.type}".');
+    }
+
+    final stateWithEvent = state.copyWith(
+      events: [...state.events, event],
+      nextEventSequence: state.nextEventSequence + 1,
+    );
+    return matchingReducer.apply(stateWithEvent, event);
+  }
+
+  GameState _checkEndConditions(GameState state) {
+    for (final condition in _endConditions) {
+      if (condition.isGameEnded(state)) {
+        return state.copyWith(isEnded: true);
+      }
+    }
+    return state;
   }
 
   CommandResult _reject(GameState state, String reason) {
@@ -63,13 +85,14 @@ class GameEngine {
       sequence: state.nextEventSequence,
       reason: reason,
     );
+    final nextState = state.copyWith(
+      events: [...state.events, event],
+      nextEventSequence: state.nextEventSequence + 1,
+    );
 
     return CommandResult(
       status: CommandResultStatus.rejected,
-      state: state.copyWith(
-        events: [...state.events, event],
-        nextEventSequence: state.nextEventSequence + 1,
-      ),
+      state: nextState,
       events: [event],
       rejectionReason: reason,
     );

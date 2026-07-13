@@ -1,3 +1,4 @@
+import 'package:brass_birmingham/brass_birmingham.dart';
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
@@ -16,12 +17,13 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void initState() {
     super.initState();
-    _state = NewGame.create(seed: 42);
+    _state = BirminghamGame.newGame(seed: 42).state;
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentPlayer = _state.playerById(_state.currentPlayerId);
+    final currentPlayer = _state.playerById(_state.currentPlayerId)!;
+    final era = _state.attributes['era'] == 'canal' ? 'Canal Era' : 'Rail Era';
 
     return Scaffold(
       appBar: AppBar(
@@ -31,7 +33,7 @@ class _GameScreenState extends State<GameScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Center(
               child: Text(
-                _state.era == Era.canal ? 'Canal Era' : 'Rail Era',
+                era,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
             ),
@@ -50,14 +52,14 @@ class _GameScreenState extends State<GameScreen> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                Text('Money: ${currentPlayer.money}'),
+                Text('Money: ${currentPlayer.attributes['money']}'),
               ],
             ),
           ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: MapBoard(board: _state.board),
+              child: MapBoard(mapZone: _state.zoneById('map')!),
             ),
           ),
           SafeArea(
@@ -69,7 +71,8 @@ class _GameScreenState extends State<GameScreen> {
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 border: Border(
                   top: BorderSide(
-                      color: Theme.of(context).colorScheme.outlineVariant),
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
                 ),
               ),
               child: Column(
