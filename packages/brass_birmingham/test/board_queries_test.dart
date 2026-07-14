@@ -29,7 +29,7 @@ void main() {
     final birmingham = zone.entityById('birmingham')!;
     final slots = BoardQueries.citySlots(birmingham);
 
-    expect(slots, hasLength(2));
+    expect(slots, hasLength(4));
     expect(slots.first.id, 'birmingham-slot-1');
     expect(
       slots.first.allowedIndustries,

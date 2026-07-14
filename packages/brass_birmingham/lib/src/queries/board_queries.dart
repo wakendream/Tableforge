@@ -50,6 +50,15 @@ class SlotData {
       industryType: industryType ?? this.industryType,
     );
   }
+
+  SlotData clearOccupant() {
+    return SlotData(
+      id: id,
+      allowedIndustries: allowedIndustries,
+      occupyingPlayerId: null,
+      industryType: null,
+    );
+  }
 }
 
 /// A rail/canal link between two cities on the `'map'` [Zone].

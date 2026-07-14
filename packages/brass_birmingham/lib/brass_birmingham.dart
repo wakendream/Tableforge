@@ -23,3 +23,7 @@ export 'src/commands/build_link_command.dart';
 export 'src/events/link_built_event.dart';
 export 'src/rules/build_link_rule.dart';
 export 'src/reducers/link_built_reducer.dart';
+export 'src/commands/develop_command.dart';
+export 'src/events/slot_developed_event.dart';
+export 'src/rules/develop_rule.dart';
+export 'src/reducers/slot_developed_reducer.dart';

@@ -70,6 +70,22 @@ class BoardData {
                 'occupyingPlayerId': null,
                 'industryType': null,
               },
+              {
+                'id': 'birmingham-cotton',
+                'allowedIndustries': [
+                  IndustryType.cottonMill,
+                ],
+                'occupyingPlayerId': null,
+                'industryType': null,
+              },
+              {
+                'id': 'birmingham-coal',
+                'allowedIndustries': [
+                  IndustryType.coalMine,
+                ],
+                'occupyingPlayerId': null,
+                'industryType': null,
+              },
             ],
           },
         ),
