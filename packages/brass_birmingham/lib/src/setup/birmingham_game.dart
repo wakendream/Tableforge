@@ -1,8 +1,12 @@
 import 'package:game_core/game_core.dart';
 
 import '../board_data.dart';
+import '../reducers/cards_discarded_reducer.dart';
+import '../reducers/cards_drawn_reducer.dart';
 import '../reducers/industry_built_reducer.dart';
 import '../rules/build_industry_rule.dart';
+import '../rules/discard_cards_rule.dart';
+import '../rules/draw_cards_rule.dart';
 import '../turn/birmingham_turn_structure.dart';
 
 /// A configured Birmingham game: a [GameEngine] wired with every
@@ -17,8 +21,16 @@ class BirminghamGame {
 
   static BirminghamGame newGame({required int seed}) {
     final engine = GameEngine(
-      rules: [BuildIndustryRule()],
-      reducers: [IndustryBuiltReducer()],
+      rules: [
+        BuildIndustryRule(),
+        DrawCardsRule(),
+        DiscardCardsRule(),
+      ],
+      reducers: [
+        IndustryBuiltReducer(),
+        CardsDrawnReducer(),
+        CardsDiscardedReducer(),
+      ],
       turnStructure: BirminghamTurnStructure(),
       endConditions: const [],
     );
@@ -41,7 +53,12 @@ class BirminghamGame {
           attributes: {'money': 0, 'income': 0, 'score': 0, 'hand': []},
         ),
       ],
-      zones: {'map': BoardData.seedMapZone()},
+      zones: {
+        'map': BoardData.seedMapZone(),
+        'drawDeck': BoardData.seedDrawDeckZone(seed: seed),
+        'discardPile':
+            const Zone(id: 'discardPile', entities: [], attributes: {}),
+      },
       attributes: const {'era': 'canal', 'actionsTakenThisTurn': 0},
       events: const [],
       nextEventSequence: 1,

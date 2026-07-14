@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:game_core/game_core.dart';
 
 import 'industry_type.dart';
@@ -109,5 +111,60 @@ class BoardData {
         ),
       ],
     );
+  }
+
+  /// Deterministic 8-card starter deck (3 city, 4 single-industry, 1 wild),
+  /// shuffled by [seed] so the same seed always produces the same draw
+  /// order. Card-face content is intentionally minimal — this proves the
+  /// draw/discard mechanism, not full Brass card data.
+  static Zone seedDrawDeckZone({required int seed}) {
+    final cards = [
+      const ZoneEntity(
+        id: 'city-birmingham',
+        attributes: {'kind': 'city', 'cityId': 'birmingham'},
+      ),
+      const ZoneEntity(
+        id: 'city-wolverhampton',
+        attributes: {'kind': 'city', 'cityId': 'wolverhampton'},
+      ),
+      const ZoneEntity(
+        id: 'city-coventry',
+        attributes: {'kind': 'city', 'cityId': 'coventry'},
+      ),
+      const ZoneEntity(
+        id: 'industry-cotton-mill',
+        attributes: {
+          'kind': 'industry',
+          'industryTypes': [IndustryType.cottonMill],
+        },
+      ),
+      const ZoneEntity(
+        id: 'industry-brewery',
+        attributes: {
+          'kind': 'industry',
+          'industryTypes': [IndustryType.brewery],
+        },
+      ),
+      const ZoneEntity(
+        id: 'industry-coal-mine',
+        attributes: {
+          'kind': 'industry',
+          'industryTypes': [IndustryType.coalMine],
+        },
+      ),
+      const ZoneEntity(
+        id: 'industry-manufacturer-pottery',
+        attributes: {
+          'kind': 'industry',
+          'industryTypes': [IndustryType.manufacturer, IndustryType.pottery],
+        },
+      ),
+      const ZoneEntity(id: 'wild-card', attributes: {'kind': 'wild'}),
+    ];
+
+    final random = Random(seed);
+    final shuffled = [...cards]..shuffle(random);
+
+    return Zone(id: 'drawDeck', entities: shuffled, attributes: const {});
   }
 }
