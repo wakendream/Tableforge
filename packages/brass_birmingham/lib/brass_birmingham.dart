@@ -15,3 +15,7 @@ export 'src/rules/draw_cards_rule.dart';
 export 'src/rules/discard_cards_rule.dart';
 export 'src/reducers/cards_drawn_reducer.dart';
 export 'src/reducers/cards_discarded_reducer.dart';
+export 'src/commands/take_loan_command.dart';
+export 'src/events/loan_taken_event.dart';
+export 'src/rules/take_loan_rule.dart';
+export 'src/reducers/loan_taken_reducer.dart';

@@ -4,9 +4,11 @@ import '../board_data.dart';
 import '../reducers/cards_discarded_reducer.dart';
 import '../reducers/cards_drawn_reducer.dart';
 import '../reducers/industry_built_reducer.dart';
+import '../reducers/loan_taken_reducer.dart';
 import '../rules/build_industry_rule.dart';
 import '../rules/discard_cards_rule.dart';
 import '../rules/draw_cards_rule.dart';
+import '../rules/take_loan_rule.dart';
 import '../turn/birmingham_turn_structure.dart';
 
 /// A configured Birmingham game: a [GameEngine] wired with every
@@ -25,11 +27,13 @@ class BirminghamGame {
         BuildIndustryRule(),
         DrawCardsRule(),
         DiscardCardsRule(),
+        TakeLoanRule(),
       ],
       reducers: [
         IndustryBuiltReducer(),
         CardsDrawnReducer(),
         CardsDiscardedReducer(),
+        LoanTakenReducer(),
       ],
       turnStructure: BirminghamTurnStructure(),
       endConditions: const [],
