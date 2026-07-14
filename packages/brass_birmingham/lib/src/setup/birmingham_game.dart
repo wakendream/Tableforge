@@ -3,6 +3,7 @@ import 'package:game_core/game_core.dart';
 import '../board_data.dart';
 import '../reducers/cards_discarded_reducer.dart';
 import '../reducers/cards_drawn_reducer.dart';
+import '../reducers/goods_sold_reducer.dart';
 import '../reducers/industry_built_reducer.dart';
 import '../reducers/link_built_reducer.dart';
 import '../reducers/loan_taken_reducer.dart';
@@ -12,6 +13,7 @@ import '../rules/build_link_rule.dart';
 import '../rules/develop_rule.dart';
 import '../rules/discard_cards_rule.dart';
 import '../rules/draw_cards_rule.dart';
+import '../rules/sell_goods_rule.dart';
 import '../rules/take_loan_rule.dart';
 import '../turn/birmingham_turn_structure.dart';
 
@@ -34,6 +36,7 @@ class BirminghamGame {
         DiscardCardsRule(),
         TakeLoanRule(),
         DevelopRule(),
+        SellGoodsRule(),
       ],
       reducers: [
         IndustryBuiltReducer(),
@@ -42,6 +45,7 @@ class BirminghamGame {
         CardsDiscardedReducer(),
         LoanTakenReducer(),
         SlotDevelopedReducer(),
+        GoodsSoldReducer(),
       ],
       turnStructure: BirminghamTurnStructure(),
       endConditions: const [],

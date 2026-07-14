@@ -18,6 +18,7 @@ import 'industry_type.dart';
 ///         - `'allowedIndustries'`: `List<IndustryType>`.
 ///         - `'occupyingPlayerId'`: `String?`.
 ///         - `'industryType'`: `IndustryType?`.
+///         - `'sold'`: `bool`.
 ///
 /// Links live on the `'map'` [Zone] itself, in
 /// `attributes['links']` as a `List<Map<String, Object?>>` with keys
@@ -60,6 +61,7 @@ class BoardData {
                 ],
                 'occupyingPlayerId': null,
                 'industryType': null,
+                'sold': false,
               },
               {
                 'id': 'birmingham-slot-2',
@@ -69,6 +71,7 @@ class BoardData {
                 ],
                 'occupyingPlayerId': null,
                 'industryType': null,
+                'sold': false,
               },
               {
                 'id': 'birmingham-cotton',
@@ -77,6 +80,7 @@ class BoardData {
                 ],
                 'occupyingPlayerId': null,
                 'industryType': null,
+                'sold': false,
               },
               {
                 'id': 'birmingham-coal',
@@ -85,6 +89,7 @@ class BoardData {
                 ],
                 'occupyingPlayerId': null,
                 'industryType': null,
+                'sold': false,
               },
             ],
           },
@@ -104,6 +109,7 @@ class BoardData {
                 ],
                 'occupyingPlayerId': null,
                 'industryType': null,
+                'sold': false,
               },
             ],
           },
@@ -123,6 +129,7 @@ class BoardData {
                 ],
                 'occupyingPlayerId': null,
                 'industryType': null,
+                'sold': false,
               },
             ],
           },

@@ -11,12 +11,14 @@ class SlotData {
     required this.allowedIndustries,
     required this.occupyingPlayerId,
     required this.industryType,
+    required this.sold,
   });
 
   final String id;
   final List<IndustryType> allowedIndustries;
   final String? occupyingPlayerId;
   final IndustryType? industryType;
+  final bool sold;
 
   bool get isEmpty => occupyingPlayerId == null;
 
@@ -27,6 +29,7 @@ class SlotData {
           (attributes['allowedIndustries']! as List).cast<IndustryType>(),
       occupyingPlayerId: attributes['occupyingPlayerId'] as String?,
       industryType: attributes['industryType'] as IndustryType?,
+      sold: attributes['sold'] as bool? ?? false,
     );
   }
 
@@ -36,18 +39,21 @@ class SlotData {
       'allowedIndustries': allowedIndustries,
       'occupyingPlayerId': occupyingPlayerId,
       'industryType': industryType,
+      'sold': sold,
     };
   }
 
   SlotData copyWith({
     String? occupyingPlayerId,
     IndustryType? industryType,
+    bool? sold,
   }) {
     return SlotData(
       id: id,
       allowedIndustries: allowedIndustries,
       occupyingPlayerId: occupyingPlayerId ?? this.occupyingPlayerId,
       industryType: industryType ?? this.industryType,
+      sold: sold ?? this.sold,
     );
   }
 
@@ -57,6 +63,7 @@ class SlotData {
       allowedIndustries: allowedIndustries,
       occupyingPlayerId: null,
       industryType: null,
+      sold: false,
     );
   }
 }

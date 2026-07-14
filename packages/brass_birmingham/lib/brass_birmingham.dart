@@ -27,3 +27,7 @@ export 'src/commands/develop_command.dart';
 export 'src/events/slot_developed_event.dart';
 export 'src/rules/develop_rule.dart';
 export 'src/reducers/slot_developed_reducer.dart';
+export 'src/commands/sell_goods_command.dart';
+export 'src/events/goods_sold_event.dart';
+export 'src/rules/sell_goods_rule.dart';
+export 'src/reducers/goods_sold_reducer.dart';

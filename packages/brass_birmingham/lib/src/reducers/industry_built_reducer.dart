@@ -21,6 +21,7 @@ class IndustryBuiltReducer implements EventReducer {
       return slot.copyWith(
         occupyingPlayerId: built.playerId,
         industryType: built.industryType,
+        sold: false,
       );
     }).toList();
 
