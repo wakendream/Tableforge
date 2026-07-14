@@ -4,8 +4,10 @@ import '../board_data.dart';
 import '../reducers/cards_discarded_reducer.dart';
 import '../reducers/cards_drawn_reducer.dart';
 import '../reducers/industry_built_reducer.dart';
+import '../reducers/link_built_reducer.dart';
 import '../reducers/loan_taken_reducer.dart';
 import '../rules/build_industry_rule.dart';
+import '../rules/build_link_rule.dart';
 import '../rules/discard_cards_rule.dart';
 import '../rules/draw_cards_rule.dart';
 import '../rules/take_loan_rule.dart';
@@ -25,12 +27,14 @@ class BirminghamGame {
     final engine = GameEngine(
       rules: [
         BuildIndustryRule(),
+        BuildLinkRule(),
         DrawCardsRule(),
         DiscardCardsRule(),
         TakeLoanRule(),
       ],
       reducers: [
         IndustryBuiltReducer(),
+        LinkBuiltReducer(),
         CardsDrawnReducer(),
         CardsDiscardedReducer(),
         LoanTakenReducer(),

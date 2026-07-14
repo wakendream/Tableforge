@@ -46,4 +46,16 @@ void main() {
 
     expect(slot.isEmpty, isTrue);
   });
+
+  test('linkOwner is null for an unbuilt link, set after building', () {
+    final zone = BoardData.seedMapZone();
+
+    expect(BoardQueries.linkOwner(zone, 'birmingham-wolverhampton'), isNull);
+  });
+
+  test('linkOwner is null for an unknown link id', () {
+    final zone = BoardData.seedMapZone();
+
+    expect(BoardQueries.linkOwner(zone, 'missing'), isNull);
+  });
 }

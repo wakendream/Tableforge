@@ -34,11 +34,13 @@ class BoardData {
             'id': 'birmingham-wolverhampton',
             'fromCityId': 'birmingham',
             'toCityId': 'wolverhampton',
+            'builtByPlayerId': null,
           },
           {
             'id': 'birmingham-coventry',
             'fromCityId': 'birmingham',
             'toCityId': 'coventry',
+            'builtByPlayerId': null,
           },
         ],
       },

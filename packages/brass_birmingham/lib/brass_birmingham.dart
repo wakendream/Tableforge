@@ -19,3 +19,7 @@ export 'src/commands/take_loan_command.dart';
 export 'src/events/loan_taken_event.dart';
 export 'src/rules/take_loan_rule.dart';
 export 'src/reducers/loan_taken_reducer.dart';
+export 'src/commands/build_link_command.dart';
+export 'src/events/link_built_event.dart';
+export 'src/rules/build_link_rule.dart';
+export 'src/reducers/link_built_reducer.dart';
