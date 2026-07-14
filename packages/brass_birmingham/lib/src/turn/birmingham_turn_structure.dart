@@ -12,4 +12,7 @@ class BirminghamTurnStructure implements TurnStructure {
 
   @override
   bool isTurnComplete(GameState state) => true;
+
+  @override
+  GameState advanceTurn(GameState state) => state;
 }

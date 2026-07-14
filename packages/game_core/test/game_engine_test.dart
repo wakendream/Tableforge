@@ -89,4 +89,32 @@ void main() {
       throwsStateError,
     );
   });
+
+  test('advances turn after a successful command when turn is complete', () {
+    final engine = buildEngine();
+    final state = createCountingGameState();
+
+    final result = engine.apply(
+      state,
+      const IncrementCommand(playerId: 'player-1'),
+    );
+
+    expect(result.isApplied, isTrue);
+    expect(result.state.turnNumber, state.turnNumber + 1);
+    expect(result.state.currentPlayerId, 'player-1');
+  });
+
+  test('does not advance turn after a rejected command', () {
+    final engine = buildEngine();
+    final state = createCountingGameState();
+
+    final result = engine.apply(
+      state,
+      const UnknownCountingCommand(playerId: 'player-1'),
+    );
+
+    expect(result.isRejected, isTrue);
+    expect(result.state.turnNumber, state.turnNumber);
+    expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
 }

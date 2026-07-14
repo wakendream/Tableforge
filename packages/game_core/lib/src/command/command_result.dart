@@ -24,4 +24,5 @@ class CommandResult {
   final String? rejectionReason;
 
   bool get isApplied => status == CommandResultStatus.applied;
+  bool get isRejected => status == CommandResultStatus.rejected;
 }
