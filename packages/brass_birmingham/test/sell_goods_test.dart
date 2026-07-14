@@ -73,18 +73,13 @@ void main() {
     final result = game.engine.apply(
       sold.state,
       const SellGoodsCommand(
-          playerId: 'automa',
-          cityId: 'birmingham',
-          slotId: 'birmingham-cotton'),
+          playerId: 'human', cityId: 'birmingham', slotId: 'birmingham-cotton'),
     );
 
     expect(result.isRejected, isTrue);
     expect(
       result.rejectionReason,
-      anyOf(
-        'Slot birmingham-cotton is not occupied by player automa.',
-        'Slot birmingham-cotton has already been sold.',
-      ),
+      'Slot birmingham-cotton has already been sold.',
     );
   });
 

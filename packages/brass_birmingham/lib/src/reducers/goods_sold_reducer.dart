@@ -15,10 +15,10 @@ class GoodsSoldReducer implements EventReducer {
     final mapZone = state.zoneById('map')!;
     final city = mapZone.entityById(sold.cityId)!;
 
-    final slot = BoardQueries.citySlots(city)
-        .firstWhere((slot) => slot.id == sold.slotId);
+    final citySlots = BoardQueries.citySlots(city);
+    final slot = citySlots.firstWhere((slot) => slot.id == sold.slotId);
 
-    final updatedSlots = BoardQueries.citySlots(city).map((slot) {
+    final updatedSlots = citySlots.map((slot) {
       if (slot.id != sold.slotId) {
         return slot;
       }
