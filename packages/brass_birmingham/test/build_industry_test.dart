@@ -15,7 +15,7 @@ void main() {
             id: 'automa', name: 'Mautoma', kind: 'automa', attributes: {}),
       ],
       zones: {'map': BoardData.seedMapZone()},
-      attributes: const {},
+      attributes: const {'actionsTakenThisTurn': 0},
       events: const [],
       nextEventSequence: 1,
       isEnded: false,

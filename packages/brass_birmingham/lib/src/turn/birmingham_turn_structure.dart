@@ -1,18 +1,33 @@
 import 'package:game_core/game_core.dart';
 
-/// Alternates between the two seeded players ('human' and 'automa')
-/// after every applied command. Birmingham's real two-action-per-turn
-/// structure will refine this later; for the v1 skeleton one command
-/// completes the turn.
+import '../utils/action_counter.dart';
+
+/// Birmingham uses two actions per player turn. Action reducers increment
+/// `actionsTakenThisTurn`; the generic engine asks this structure whether the
+/// turn is complete after every successfully applied command.
 class BirminghamTurnStructure implements TurnStructure {
+  static const actionsPerTurn = 2;
+
   @override
   String nextPlayerId(GameState state) {
-    return state.currentPlayerId == 'human' ? 'automa' : 'human';
+    final currentIndex = state.players.indexWhere(
+      (player) => player.id == state.currentPlayerId,
+    );
+    final nextIndex = (currentIndex + 1) % state.players.length;
+    return state.players[nextIndex].id;
   }
 
   @override
-  bool isTurnComplete(GameState state) => true;
+  bool isTurnComplete(GameState state) {
+    return actionsTakenThisTurn(state) >= actionsPerTurn;
+  }
 
   @override
-  GameState advanceTurn(GameState state) => state;
+  GameState advanceTurn(GameState state) {
+    return state.copyWith(
+      turnNumber: state.turnNumber + 1,
+      currentPlayerId: nextPlayerId(state),
+      attributes: resetActionCount(state),
+    );
+  }
 }
