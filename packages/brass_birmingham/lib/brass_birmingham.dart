@@ -31,3 +31,7 @@ export 'src/commands/sell_goods_command.dart';
 export 'src/events/goods_sold_event.dart';
 export 'src/rules/sell_goods_rule.dart';
 export 'src/reducers/goods_sold_reducer.dart';
+export 'src/commands/scout_command.dart';
+export 'src/events/scouted_event.dart';
+export 'src/rules/scout_rule.dart';
+export 'src/reducers/scouted_reducer.dart';
