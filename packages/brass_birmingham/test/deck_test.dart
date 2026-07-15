@@ -34,6 +34,27 @@ void main() {
     expect(result.state.attributes['actionsTakenThisTurn'], 0);
   });
 
+  test('drawn cards preserve declared draw order in hand', () {
+    final game = BirminghamGame.newGame(seed: 42);
+    final originalDeck = game.state.zoneById('drawDeck')!.entities;
+    final expectedOrder =
+        originalDeck.reversed.take(3).map((c) => c.id).toList();
+
+    final result = game.engine.apply(
+      game.state,
+      const DrawCardsCommand(playerId: 'human', count: 3),
+    );
+
+    final hand =
+        result.state.playerById('human')!.attributes['hand']! as List<Object?>;
+    final handIds = hand
+        .cast<Map<String, Object?>>()
+        .map((c) => c['id'] as String)
+        .toList();
+
+    expect(handIds, expectedOrder);
+  });
+
   test('rejects drawing more cards than the deck contains', () {
     final game = BirminghamGame.newGame(seed: 42);
     final result = game.engine.apply(

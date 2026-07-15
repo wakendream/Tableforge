@@ -21,8 +21,8 @@ class CardsDrawnReducer implements EventReducer {
     final player = state.playerById(drawn.playerId)!;
 
     final drawnIds = drawn.cardIds.toSet();
-    final drawnCards =
-        deck.entities.where((card) => drawnIds.contains(card.id)).toList();
+    final cardsById = {for (final card in deck.entities) card.id: card};
+    final drawnCards = drawn.cardIds.map((id) => cardsById[id]!).toList();
     final remainingCards =
         deck.entities.where((card) => !drawnIds.contains(card.id)).toList();
 
