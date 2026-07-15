@@ -2,6 +2,7 @@ import 'package:game_core/game_core.dart';
 import 'package:test/test.dart';
 
 import 'fakes/counting_game.dart';
+import 'fakes/turn_advance_ordering_game.dart';
 
 void main() {
   GameEngine buildEngine() {
@@ -116,5 +117,23 @@ void main() {
     expect(result.isRejected, isTrue);
     expect(result.state.turnNumber, state.turnNumber);
     expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
+
+  test(
+      'checks end conditions before the turn-advance side effects that '
+      'could hide them', () {
+    final engine = GameEngine(
+      rules: [FlipFlagRule()],
+      reducers: [FlipFlagReducer()],
+      turnStructure: FlagResettingTurnStructure(),
+      endConditions: [FlagIsTrueCondition()],
+    );
+    final state = createTurnAdvanceOrderingGameState();
+
+    final result =
+        engine.apply(state, const FlipFlagCommand(playerId: 'player-1'));
+
+    expect(result.isApplied, isTrue);
+    expect(result.state.isEnded, isTrue);
   });
 }

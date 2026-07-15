@@ -43,11 +43,11 @@ class GameEngine {
       nextState = _applyEvent(nextState, event);
     }
 
+    nextState = _checkEndConditions(nextState);
+
     if (turnStructure.isTurnComplete(nextState)) {
       nextState = turnStructure.advanceTurn(nextState);
     }
-
-    nextState = _checkEndConditions(nextState);
 
     return CommandResult(
       status: CommandResultStatus.applied,
