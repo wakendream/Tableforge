@@ -163,6 +163,27 @@ void main() {
     expect(result.rejectionReason, 'Player ghost does not exist.');
   });
 
+  test('discarded event keeps its own card id snapshot', () {
+    final game = BirminghamGame.newGame(seed: 42);
+    final drawn = game.engine.apply(
+      game.state,
+      const DrawCardsCommand(playerId: 'human', count: 1),
+    );
+    final hand =
+        drawn.state.playerById('human')!.attributes['hand']! as List<Object?>;
+    final cardId = hand.cast<Map<String, Object?>>().first['id']! as String;
+    final command = DiscardCardsCommand(
+      playerId: 'human',
+      cardIds: [cardId],
+    );
+
+    final result = game.engine.apply(drawn.state, command);
+    command.cardIds.add('mutated-card');
+
+    final event = result.events.single as CardsDiscardedEvent;
+    expect(event.cardIds, [cardId]);
+  });
+
   test('rejects discarding the same card id listed more than once', () {
     final game = BirminghamGame.newGame(seed: 42);
     final drawn = game.engine.apply(

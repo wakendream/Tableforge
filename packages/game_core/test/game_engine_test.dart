@@ -105,6 +105,29 @@ void main() {
     expect(result.state.currentPlayerId, 'player-1');
   });
 
+  test('does not advance the turn after the state has ended', () {
+    final engine = GameEngine(
+      rules: [FlipFlagRule()],
+      reducers: [FlipFlagReducer()],
+      turnStructure: FlagResettingTurnStructure(),
+      endConditions: [FlagIsTrueCondition()],
+    );
+    final state = createTurnAdvanceOrderingGameState();
+
+    final result = engine.apply(
+      state,
+      const FlipFlagCommand(playerId: 'player-1'),
+    );
+
+    expect(result.isApplied, isTrue);
+    expect(result.state.isEnded, isTrue);
+    expect(result.state.turnNumber, 1);
+    expect(
+      result.state.zoneById('flags')!.entityById('switch')!.attributes['flag'],
+      isTrue,
+    );
+  });
+
   test('does not advance turn after a rejected command', () {
     final engine = buildEngine();
     final state = createCountingGameState();

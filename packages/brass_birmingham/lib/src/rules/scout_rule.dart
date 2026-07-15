@@ -47,7 +47,7 @@ class ScoutRule implements Rule<ScoutCommand> {
       ScoutedEvent(
         sequence: state.nextEventSequence,
         playerId: command.playerId,
-        discardCardIds: command.discardCardIds,
+        discardCardIds: List.unmodifiable(command.discardCardIds),
       ),
     ];
   }

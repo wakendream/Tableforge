@@ -88,4 +88,28 @@ void main() {
     expect(result.isRejected, isTrue);
     expect(result.rejectionReason, 'Card missing-1 is not in hand.');
   });
+
+  test('scouted event keeps its own discard card id snapshot', () {
+    final game = BirminghamGame.newGame(seed: 42);
+    final drawn = game.engine.apply(
+      game.state,
+      const DrawCardsCommand(playerId: 'human', count: 2),
+    );
+    final hand =
+        drawn.state.playerById('human')!.attributes['hand']! as List<Object?>;
+    final cardIds = hand
+        .cast<Map<String, Object?>>()
+        .map((card) => card['id']! as String)
+        .toList();
+    final command = ScoutCommand(
+      playerId: 'human',
+      discardCardIds: [cardIds[0], cardIds[1]],
+    );
+
+    final result = game.engine.apply(drawn.state, command);
+    command.discardCardIds.add('mutated-card');
+
+    final event = result.events.single as ScoutedEvent;
+    expect(event.discardCardIds, [cardIds[0], cardIds[1]]);
+  });
 }

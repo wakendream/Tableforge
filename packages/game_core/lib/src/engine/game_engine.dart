@@ -45,7 +45,7 @@ class GameEngine {
 
     nextState = _checkEndConditions(nextState);
 
-    if (turnStructure.isTurnComplete(nextState)) {
+    if (!nextState.isEnded && turnStructure.isTurnComplete(nextState)) {
       nextState = turnStructure.advanceTurn(nextState);
     }
 

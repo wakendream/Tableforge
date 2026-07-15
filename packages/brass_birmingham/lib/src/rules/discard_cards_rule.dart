@@ -41,7 +41,7 @@ class DiscardCardsRule implements Rule<DiscardCardsCommand> {
       CardsDiscardedEvent(
         sequence: state.nextEventSequence,
         playerId: command.playerId,
-        cardIds: command.cardIds,
+        cardIds: List.unmodifiable(command.cardIds),
       ),
     ];
   }
