@@ -55,7 +55,7 @@ class FlipFlagReducer implements EventReducer {
   GameState apply(GameState state, GameEvent event) {
     final flagsZone = state.zoneById('flags')!;
     final updatedZone = flagsZone.replaceEntity(
-      ZoneEntity(id: 'switch', attributes: {'flag': true}),
+      const ZoneEntity(id: 'switch', attributes: {'flag': true}),
     );
     return state.copyWith(
       zones: {...state.zones, 'flags': updatedZone},
@@ -77,7 +77,7 @@ class FlagResettingTurnStructure implements TurnStructure {
   GameState advanceTurn(GameState state) {
     final flagsZone = state.zoneById('flags')!;
     final resetZone = flagsZone.replaceEntity(
-      ZoneEntity(id: 'switch', attributes: {'flag': false}),
+      const ZoneEntity(id: 'switch', attributes: {'flag': false}),
     );
     return state.copyWith(
       turnNumber: state.turnNumber + 1,
