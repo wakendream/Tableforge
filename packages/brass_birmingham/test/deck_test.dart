@@ -55,6 +55,34 @@ void main() {
     expect(handIds, expectedOrder);
   });
 
+  test('duplicate drawn event ids only move one physical card to hand', () {
+    final game = BirminghamGame.newGame(seed: 42);
+    final originalDeck = game.state.zoneById('drawDeck')!.entities;
+    final cardId = originalDeck.last.id;
+
+    final reducer = CardsDrawnReducer();
+    final replayed = reducer.apply(
+      game.state,
+      CardsDrawnEvent(
+        sequence: game.state.nextEventSequence,
+        playerId: 'human',
+        cardIds: [cardId, cardId],
+      ),
+    );
+
+    final hand =
+        replayed.playerById('human')!.attributes['hand']! as List<Object?>;
+    final handIds = hand
+        .cast<Map<String, Object?>>()
+        .map((card) => card['id'] as String)
+        .toList();
+    final remainingDeckIds =
+        replayed.zoneById('drawDeck')!.entities.map((card) => card.id);
+
+    expect(handIds, [cardId]);
+    expect(remainingDeckIds, isNot(contains(cardId)));
+  });
+
   test('rejects drawing more cards than the deck contains', () {
     final game = BirminghamGame.newGame(seed: 42);
     final result = game.engine.apply(
