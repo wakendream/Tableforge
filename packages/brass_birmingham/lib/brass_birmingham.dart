@@ -35,3 +35,5 @@ export 'src/commands/scout_command.dart';
 export 'src/events/scouted_event.dart';
 export 'src/rules/scout_rule.dart';
 export 'src/reducers/scouted_reducer.dart';
+export 'src/mautoma/mautoma_policy.dart';
+export 'src/mautoma/first_legal_mautoma_policy.dart';
