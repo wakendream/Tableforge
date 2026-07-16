@@ -96,7 +96,7 @@ void main() {
     final second = engine.apply(
       first.state,
       const BuildIndustryCommand(
-        playerId: 'automa',
+        playerId: 'human',
         cityId: 'birmingham',
         slotId: 'birmingham-slot-1',
         industryType: IndustryType.ironWorks,

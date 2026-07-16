@@ -91,6 +91,41 @@ void main() {
     );
   });
 
+  test('rejects a command from a player whose turn it is not', () {
+    final engine = buildEngine();
+    final state = createCountingGameState().copyWith(
+      players: const [
+        PlayerState(
+            id: 'player-1', name: 'Player 1', kind: 'human', attributes: {}),
+        PlayerState(
+            id: 'player-2', name: 'Player 2', kind: 'human', attributes: {}),
+      ],
+    );
+
+    final result =
+        engine.apply(state, const IncrementCommand(playerId: 'player-2'));
+
+    expect(result.isRejected, isTrue);
+    expect(result.rejectionReason, "It is player-1's turn, not player-2's.");
+    expect(result.state.turnNumber, state.turnNumber);
+    expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
+
+  test('rejects a command from a missing player before turn ownership', () {
+    final engine = buildEngine();
+    final state = createCountingGameState();
+
+    final result = engine.apply(
+      state,
+      const IncrementCommand(playerId: 'missing-player'),
+    );
+
+    expect(result.isRejected, isTrue);
+    expect(result.rejectionReason, 'Player missing-player does not exist.');
+    expect(result.state.turnNumber, state.turnNumber);
+    expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
+
   test('advances turn after a successful command when turn is complete', () {
     final engine = buildEngine();
     final state = createCountingGameState();

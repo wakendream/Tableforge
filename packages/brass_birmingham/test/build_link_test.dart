@@ -47,7 +47,7 @@ void main() {
     final second = game.engine.apply(
       first.state,
       const BuildLinkCommand(
-        playerId: 'automa',
+        playerId: 'human',
         linkId: 'birmingham-wolverhampton',
       ),
     );

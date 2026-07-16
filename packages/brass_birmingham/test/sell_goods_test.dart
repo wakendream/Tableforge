@@ -71,7 +71,7 @@ void main() {
           playerId: 'human', cityId: 'birmingham', slotId: 'birmingham-cotton'),
     );
     final result = game.engine.apply(
-      sold.state,
+      sold.state.copyWith(currentPlayerId: 'human'),
       const SellGoodsCommand(
           playerId: 'human', cityId: 'birmingham', slotId: 'birmingham-cotton'),
     );
