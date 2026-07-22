@@ -15,7 +15,7 @@ void main() {
             id: 'automa', name: 'Mautoma', kind: 'automa', attributes: {}),
       ],
       zones: {'map': BoardData.seedMapZone()},
-      attributes: const {},
+      attributes: const {'actionsTakenThisTurn': 0},
       events: const [],
       nextEventSequence: 1,
       isEnded: false,
@@ -96,7 +96,7 @@ void main() {
     final second = engine.apply(
       first.state,
       const BuildIndustryCommand(
-        playerId: 'automa',
+        playerId: 'human',
         cityId: 'birmingham',
         slotId: 'birmingham-slot-1',
         industryType: IndustryType.ironWorks,
@@ -152,4 +152,7 @@ class _NoopTurnStructure implements TurnStructure {
 
   @override
   bool isTurnComplete(GameState state) => true;
+
+  @override
+  GameState advanceTurn(GameState state) => state;
 }

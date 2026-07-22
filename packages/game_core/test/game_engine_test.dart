@@ -2,6 +2,7 @@ import 'package:game_core/game_core.dart';
 import 'package:test/test.dart';
 
 import 'fakes/counting_game.dart';
+import 'fakes/turn_advance_ordering_game.dart';
 
 void main() {
   GameEngine buildEngine() {
@@ -88,5 +89,109 @@ void main() {
       () => engine.apply(state, const IncrementCommand(playerId: 'player-1')),
       throwsStateError,
     );
+  });
+
+  test('rejects a command from a player whose turn it is not', () {
+    final engine = buildEngine();
+    final state = createCountingGameState().copyWith(
+      players: const [
+        PlayerState(
+            id: 'player-1', name: 'Player 1', kind: 'human', attributes: {}),
+        PlayerState(
+            id: 'player-2', name: 'Player 2', kind: 'human', attributes: {}),
+      ],
+    );
+
+    final result =
+        engine.apply(state, const IncrementCommand(playerId: 'player-2'));
+
+    expect(result.isRejected, isTrue);
+    expect(result.rejectionReason, "It is player-1's turn, not player-2's.");
+    expect(result.state.turnNumber, state.turnNumber);
+    expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
+
+  test('rejects a command from a missing player before turn ownership', () {
+    final engine = buildEngine();
+    final state = createCountingGameState();
+
+    final result = engine.apply(
+      state,
+      const IncrementCommand(playerId: 'missing-player'),
+    );
+
+    expect(result.isRejected, isTrue);
+    expect(result.rejectionReason, 'Player missing-player does not exist.');
+    expect(result.state.turnNumber, state.turnNumber);
+    expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
+
+  test('advances turn after a successful command when turn is complete', () {
+    final engine = buildEngine();
+    final state = createCountingGameState();
+
+    final result = engine.apply(
+      state,
+      const IncrementCommand(playerId: 'player-1'),
+    );
+
+    expect(result.isApplied, isTrue);
+    expect(result.state.turnNumber, state.turnNumber + 1);
+    expect(result.state.currentPlayerId, 'player-1');
+  });
+
+  test('does not advance the turn after the state has ended', () {
+    final engine = GameEngine(
+      rules: [FlipFlagRule()],
+      reducers: [FlipFlagReducer()],
+      turnStructure: FlagResettingTurnStructure(),
+      endConditions: [FlagIsTrueCondition()],
+    );
+    final state = createTurnAdvanceOrderingGameState();
+
+    final result = engine.apply(
+      state,
+      const FlipFlagCommand(playerId: 'player-1'),
+    );
+
+    expect(result.isApplied, isTrue);
+    expect(result.state.isEnded, isTrue);
+    expect(result.state.turnNumber, 1);
+    expect(
+      result.state.zoneById('flags')!.entityById('switch')!.attributes['flag'],
+      isTrue,
+    );
+  });
+
+  test('does not advance turn after a rejected command', () {
+    final engine = buildEngine();
+    final state = createCountingGameState();
+
+    final result = engine.apply(
+      state,
+      const UnknownCountingCommand(playerId: 'player-1'),
+    );
+
+    expect(result.isRejected, isTrue);
+    expect(result.state.turnNumber, state.turnNumber);
+    expect(result.state.currentPlayerId, state.currentPlayerId);
+  });
+
+  test(
+      'checks end conditions before the turn-advance side effects that '
+      'could hide them', () {
+    final engine = GameEngine(
+      rules: [FlipFlagRule()],
+      reducers: [FlipFlagReducer()],
+      turnStructure: FlagResettingTurnStructure(),
+      endConditions: [FlagIsTrueCondition()],
+    );
+    final state = createTurnAdvanceOrderingGameState();
+
+    final result =
+        engine.apply(state, const FlipFlagCommand(playerId: 'player-1'));
+
+    expect(result.isApplied, isTrue);
+    expect(result.state.isEnded, isTrue);
   });
 }

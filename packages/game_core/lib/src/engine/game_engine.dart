@@ -32,6 +32,17 @@ class GameEngine {
       return _reject(state, 'Unknown command type: ${command.type}');
     }
 
+    if (state.playerById(command.playerId) == null) {
+      return _reject(state, 'Player ${command.playerId} does not exist.');
+    }
+
+    if (command.playerId != state.currentPlayerId) {
+      return _reject(
+        state,
+        'It is ${state.currentPlayerId}\'s turn, not ${command.playerId}\'s.',
+      );
+    }
+
     final legality = rule.validate(state, command);
     if (!legality.isLegal) {
       return _reject(state, legality.reason!);
@@ -44,6 +55,10 @@ class GameEngine {
     }
 
     nextState = _checkEndConditions(nextState);
+
+    if (!nextState.isEnded && turnStructure.isTurnComplete(nextState)) {
+      nextState = turnStructure.advanceTurn(nextState);
+    }
 
     return CommandResult(
       status: CommandResultStatus.applied,

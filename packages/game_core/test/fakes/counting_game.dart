@@ -14,6 +14,16 @@ class IncrementCommand extends GameCommand {
   Map<String, Object?> get payload => const {};
 }
 
+class UnknownCountingCommand extends GameCommand {
+  const UnknownCountingCommand({required super.playerId});
+
+  @override
+  String get type => 'counting.unknown';
+
+  @override
+  Map<String, Object?> get payload => const {};
+}
+
 class IncrementedEvent extends GameEvent {
   const IncrementedEvent({required this.sequence, required this.newCount});
 
@@ -76,6 +86,11 @@ class SinglePlayerTurnStructure implements TurnStructure {
 
   @override
   bool isTurnComplete(GameState state) => true;
+
+  @override
+  GameState advanceTurn(GameState state) {
+    return state.copyWith(turnNumber: state.turnNumber + 1);
+  }
 }
 
 class CounterReachedLimitCondition implements EndCondition {

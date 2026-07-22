@@ -6,4 +6,10 @@ import '../state/game_state.dart';
 abstract class TurnStructure {
   String nextPlayerId(GameState state);
   bool isTurnComplete(GameState state);
+
+  /// Applies whatever state changes end the current turn - advancing
+  /// [GameState.currentPlayerId] and/or turnNumber as the game's turn
+  /// order requires. Called by the engine only after a command succeeds
+  /// and [isTurnComplete] returns true.
+  GameState advanceTurn(GameState state);
 }

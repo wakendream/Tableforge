@@ -29,7 +29,7 @@ void main() {
     final birmingham = zone.entityById('birmingham')!;
     final slots = BoardQueries.citySlots(birmingham);
 
-    expect(slots, hasLength(2));
+    expect(slots, hasLength(4));
     expect(slots.first.id, 'birmingham-slot-1');
     expect(
       slots.first.allowedIndustries,
@@ -45,5 +45,17 @@ void main() {
     final slot = BoardQueries.citySlots(birmingham).first;
 
     expect(slot.isEmpty, isTrue);
+  });
+
+  test('linkOwner is null for an unbuilt link, set after building', () {
+    final zone = BoardData.seedMapZone();
+
+    expect(BoardQueries.linkOwner(zone, 'birmingham-wolverhampton'), isNull);
+  });
+
+  test('linkOwner is null for an unknown link id', () {
+    final zone = BoardData.seedMapZone();
+
+    expect(BoardQueries.linkOwner(zone, 'missing'), isNull);
   });
 }

@@ -10,6 +10,10 @@ void main() {
 
     expect(turnStructure.nextPlayerId(state), 'player-1');
     expect(turnStructure.isTurnComplete(state), isTrue);
+
+    final advanced = turnStructure.advanceTurn(state);
+    expect(advanced.currentPlayerId, 'player-1');
+    expect(advanced.turnNumber, state.turnNumber + 1);
   });
 
   test('CounterReachedLimitCondition is false below the limit', () {

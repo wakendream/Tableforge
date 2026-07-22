@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:game_core/game_core.dart';
 
 import '../industry_type.dart';
@@ -10,12 +11,14 @@ class SlotData {
     required this.allowedIndustries,
     required this.occupyingPlayerId,
     required this.industryType,
+    required this.sold,
   });
 
   final String id;
   final List<IndustryType> allowedIndustries;
   final String? occupyingPlayerId;
   final IndustryType? industryType;
+  final bool sold;
 
   bool get isEmpty => occupyingPlayerId == null;
 
@@ -26,6 +29,7 @@ class SlotData {
           (attributes['allowedIndustries']! as List).cast<IndustryType>(),
       occupyingPlayerId: attributes['occupyingPlayerId'] as String?,
       industryType: attributes['industryType'] as IndustryType?,
+      sold: attributes['sold'] as bool? ?? false,
     );
   }
 
@@ -35,18 +39,31 @@ class SlotData {
       'allowedIndustries': allowedIndustries,
       'occupyingPlayerId': occupyingPlayerId,
       'industryType': industryType,
+      'sold': sold,
     };
   }
 
   SlotData copyWith({
     String? occupyingPlayerId,
     IndustryType? industryType,
+    bool? sold,
   }) {
     return SlotData(
       id: id,
       allowedIndustries: allowedIndustries,
       occupyingPlayerId: occupyingPlayerId ?? this.occupyingPlayerId,
       industryType: industryType ?? this.industryType,
+      sold: sold ?? this.sold,
+    );
+  }
+
+  SlotData clearOccupant() {
+    return SlotData(
+      id: id,
+      allowedIndustries: allowedIndustries,
+      occupyingPlayerId: null,
+      industryType: null,
+      sold: false,
     );
   }
 }
@@ -57,17 +74,38 @@ class LinkData {
     required this.id,
     required this.fromCityId,
     required this.toCityId,
+    required this.builtByPlayerId,
   });
 
   final String id;
   final String fromCityId;
   final String toCityId;
+  final String? builtByPlayerId;
 
   static LinkData fromAttributes(Map<String, Object?> attributes) {
     return LinkData(
       id: attributes['id']! as String,
       fromCityId: attributes['fromCityId']! as String,
       toCityId: attributes['toCityId']! as String,
+      builtByPlayerId: attributes['builtByPlayerId'] as String?,
+    );
+  }
+
+  Map<String, Object?> toAttributes() {
+    return {
+      'id': id,
+      'fromCityId': fromCityId,
+      'toCityId': toCityId,
+      'builtByPlayerId': builtByPlayerId,
+    };
+  }
+
+  LinkData copyWith({String? builtByPlayerId}) {
+    return LinkData(
+      id: id,
+      fromCityId: fromCityId,
+      toCityId: toCityId,
+      builtByPlayerId: builtByPlayerId ?? this.builtByPlayerId,
     );
   }
 }
@@ -106,5 +144,19 @@ class BoardQueries {
     final rawLinks =
         (mapZone.attributes['links']! as List).cast<Map<String, Object?>>();
     return rawLinks.map(LinkData.fromAttributes).toList();
+  }
+
+  static String? linkOwner(Zone mapZone, String linkId) {
+    final link = links(mapZone).firstWhereOrNull((link) => link.id == linkId);
+    return link?.builtByPlayerId;
+  }
+
+  static Zone withLinks(Zone mapZone, List<LinkData> updatedLinks) {
+    return mapZone.copyWith(
+      attributes: {
+        ...mapZone.attributes,
+        'links': updatedLinks.map((link) => link.toAttributes()).toList(),
+      },
+    );
   }
 }
